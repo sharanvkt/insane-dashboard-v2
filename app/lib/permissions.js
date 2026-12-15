@@ -91,6 +91,11 @@ export const userPermissions = {
       "Deepak Choudhary",
     ], // Access limited to specific domain(s)
   },
+  "anand@successgyan.com": {
+    role: "editor",
+    access: "specific",
+    domains: ["Super gyan summit"], // Access limited to specific domain(s)
+  },
 };
 
 // Helper function to check user permissions
@@ -118,7 +123,8 @@ export function hasAccessToDomain(email, domainName) {
   }
 
   if (permissions.access === "specific" && permissions.domains) {
-    return permissions.domains.includes(domainName);
+    // Stored names can have stray spaces around them
+    return permissions.domains.includes(domainName?.trim());
   }
 
   return false;
